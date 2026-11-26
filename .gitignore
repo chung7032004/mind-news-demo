@@ -1,0 +1,15 @@
+.env
+.venv/
+__pycache__/
+*.py[cod]
+
+MINDsmall_train/
+MINDsmall_dev/
+*.zip
+
+results/
+
+.vscode/
+.ipynb_checkpoints/
+demo/__pycache__/
+*.html

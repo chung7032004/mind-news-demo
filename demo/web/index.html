@@ -1,0 +1,171 @@
+<!doctype html>
+<html lang="vi" data-theme="dark">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="color-scheme" content="dark light">
+    <title>MIND-small · Gợi ý tin tức</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="/static/style.css">
+  </head>
+  <body>
+    <div class="app-shell">
+      <aside class="sidebar">
+        <a class="brand" href="#" aria-label="MIND demo">
+          <span class="brand-mark">M</span>
+          <span><b>MIND</b><small>NEWS LAB</small></span>
+        </a>
+        <div class="sidebar-caption">KHÔNG GIAN DEMO</div>
+        <nav class="side-nav" aria-label="Điều hướng chính">
+          <button class="nav-link active" data-page="browse"><span class="nav-icon">▤</span><span>Lướt tin</span></button>
+          <button class="nav-link" data-page="recommend"><span class="nav-icon">✳</span><span>Gợi ý &amp; phân tích</span></button>
+          <button class="nav-link" data-page="models"><span class="nav-icon">◈</span><span>Về mô hình</span></button>
+        </nav>
+        <div class="sidebar-spacer"></div>
+        <div class="sidebar-note">
+          <span class="status-dot"></span>
+          <div><b>Chế độ nghiên cứu</b><small>Offline · MIND-small dev</small></div>
+        </div>
+        <button id="theme-toggle" class="theme-toggle" type="button"><span>◐</span> Giao diện tối</button>
+      </aside>
+
+      <main class="main-content">
+        <header class="topbar">
+          <div class="breadcrumbs"><span>MIND-small</span><span class="crumb-sep">/</span><b id="page-title">Lướt tin</b></div>
+          <div class="topbar-meta"><span class="live-dot"></span><span id="topbar-status">Đang kết nối dữ liệu</span><span class="topbar-divider"></span><span id="impression-count">— impression</span></div>
+        </header>
+
+        <section id="page-browse" class="page active">
+          <div class="page-intro">
+            <div>
+              <span class="eyebrow">PERSONALIZED DISCOVERY</span>
+              <h1>Tin đáng đọc,<br><em>dành riêng cho bạn.</em></h1>
+              <p>Khám phá dữ liệu MIND-small và xem lịch sử đọc ảnh hưởng đến gợi ý như thế nào.</p>
+            </div>
+            <div class="intro-stat"><span class="stat-icon">◷</span><div><b id="read-count">0</b><small>bài đã đọc trong phiên</small></div></div>
+          </div>
+
+          <div class="demo-toolbar panel">
+            <div class="field-grow">
+              <label for="user-select">Người dùng thật từ tập dev</label>
+              <select id="user-select"><option value="">Đang tải impression…</option></select>
+            </div>
+            <button id="load-user" class="button button-primary" type="button">Nạp lịch sử <span>↗</span></button>
+            <div class="selection-meta"><span class="status-dot"></span><span id="scenario-meta">Chọn một người dùng dev để bắt đầu</span></div>
+          </div>
+
+          <div class="browse-layout">
+            <section class="feed-column">
+              <div class="section-title-row">
+                <div><span class="eyebrow">BẢN TIN HÔM NAY</span><h2>Khám phá tin tức</h2></div>
+                <span class="result-count" id="feed-count">0 tin</span>
+              </div>
+              <div class="feed-controls">
+                <label class="search-box"><span>⌕</span><input id="search-input" type="search" placeholder="Tìm theo tiêu đề..." autocomplete="off"></label>
+                <select id="category-filter" aria-label="Lọc theo thể loại"><option value="">Tất cả thể loại</option></select>
+              </div>
+              <div id="category-chips" class="category-chips"></div>
+              <div id="feed" class="feed-list" aria-live="polite"></div>
+              <div id="feed-empty" class="empty-state" hidden>Không tìm thấy tin phù hợp trong impression này.</div>
+            </section>
+
+            <aside class="history-column">
+              <div class="history-heading"><div><span class="eyebrow">HỒ SƠ CỦA BẠN</span><h2>Lịch sử đọc</h2></div><span class="history-count" id="history-count">0</span></div>
+              <p class="muted small">Bài bạn đọc trong phiên được thêm vào hồ sơ giả lập.</p>
+              <div id="history-warning" class="inline-warning" hidden></div>
+              <div id="history-list" class="history-list"></div>
+              <button id="clear-history" class="text-button" type="button">Xóa lịch sử phiên</button>
+              <div class="history-footnote">Lịch sử gốc từ MIND không bị thay đổi. Lượt đọc mới chỉ tồn tại trong phiên demo này.</div>
+            </aside>
+          </div>
+        </section>
+
+        <section id="page-recommend" class="page">
+          <div class="page-intro compact">
+            <div>
+              <span class="eyebrow">RANKING STUDIO</span>
+              <h1>Gợi ý &amp; <em>phân tích.</em></h1>
+              <p>So sánh thứ hạng trên impression dev; thay đổi mô hình sẽ cập nhật ngay.</p>
+            </div>
+            <a class="button button-quiet" href="/api/export.csv">Xuất ranking CSV <span>↓</span></a>
+          </div>
+          <div id="user-context" class="context-strip panel"></div>
+
+          <section class="panel model-picker">
+            <div class="picker-copy"><span class="eyebrow">CẤU HÌNH GỢI Ý</span><h2>Chọn mô hình</h2><p class="muted small">Chọn tối đa 3 mô hình để đặt cạnh nhau.</p></div>
+            <div class="picker-controls">
+              <label for="primary-model">Mô hình chính</label>
+              <select id="primary-model"></select>
+              <div id="compare-models" class="model-checkboxes" aria-label="Mô hình so sánh"></div>
+            </div>
+          </section>
+
+          <div id="model-warning" class="warning-banner" hidden></div>
+          <div id="dynamic-note" class="info-banner" hidden></div>
+          <div class="section-title-row recommendation-heading">
+            <div><span class="eyebrow">TOP 10</span><h2>Tin được đề xuất</h2></div>
+            <span id="recommendation-badge" class="result-count">Chưa có gợi ý</span>
+          </div>
+          <div id="recommendation-grid" class="recommendation-grid"></div>
+
+          <div class="analysis-title">
+            <div><span class="eyebrow">MODEL PERFORMANCE</span><h2>Phân tích hiệu quả</h2><p>Số liệu tổng thể lấy nguyên trạng từ bảng đánh giá trong notebook.</p></div>
+            <span class="data-source">metrics_by_seed.csv · seed <b id="metrics-seed">—</b></span>
+          </div>
+
+          <div class="analysis-grid">
+            <section class="panel analysis-card metrics-card">
+              <div class="card-heading"><div><h3>Chỉ số offline</h3><p class="muted small">Trung bình theo seed · toàn bộ dev</p></div><span class="chart-mark">▥</span></div>
+              <div class="chart-wrap"><canvas id="metrics-chart" aria-label="Biểu đồ metric theo mô hình"></canvas></div>
+              <div class="table-wrap">
+                <table><thead><tr><th>Mô hình</th><th>AUC</th><th>MRR</th><th>nDCG@5</th><th>nDCG@10</th><th>Recall@10</th></tr></thead><tbody id="metrics-table"></tbody></table>
+              </div>
+            </section>
+            <section class="panel analysis-card">
+              <div class="card-heading"><div><h3>Click thật được xếp hạng</h3><p class="muted small">Vị trí của bài có nhãn click trong impression đang xem.</p></div><span class="chart-mark">↕</span></div>
+              <div id="click-ranks" class="click-ranks"></div>
+            </section>
+            <section class="panel analysis-card">
+              <div class="card-heading"><div><h3>Hit@K</h3><p class="muted small">Tỷ lệ impression có ít nhất một click trong top K.</p></div><span class="chart-mark">⌁</span></div>
+              <div class="chart-wrap short"><canvas id="hits-chart" aria-label="Biểu đồ Hit tại các cutoff"></canvas></div>
+            </section>
+            <section class="panel analysis-card">
+              <div class="card-heading"><div><h3>Thể loại &amp; đa dạng</h3><p class="muted small">Lịch sử đọc so với top 10 gợi ý.</p></div><span class="chart-mark">◉</span></div>
+              <div id="category-analysis" class="category-analysis"></div>
+            </section>
+            <section class="panel analysis-card">
+              <div class="card-heading"><div><h3>Độ trùng giữa mô hình</h3><p class="muted small">Jaccard của top 10 bài gợi ý trên impression đang xem.</p></div><span class="chart-mark">▦</span></div>
+              <div id="overlap-analysis" class="overlap-analysis"></div>
+            </section>
+            <section class="panel analysis-card">
+              <div class="card-heading"><div><h3>Cold-start &amp; History dài</h3><p class="muted small" id="group-definition">Tính trên các impression đã lấy mẫu.</p></div><span class="chart-mark">⤢</span></div>
+              <div id="group-analysis" class="group-analysis"></div>
+            </section>
+          </div>
+          <div id="analysis-error" class="error-banner" hidden></div>
+        </section>
+
+        <section id="page-models" class="page">
+          <div class="page-intro compact">
+            <div><span class="eyebrow">MODEL CARD</span><h1>Mô hình &amp; <em>cấu hình.</em></h1><p>Các checkpoint được nạp từ run có sẵn; demo không huấn luyện lại.</p></div>
+          </div>
+          <div id="model-cards" class="model-card-grid"></div>
+          <section class="panel config-panel">
+            <div><span class="eyebrow">RUN CONFIGURATION</span><h2>Siêu tham số notebook</h2><p class="muted small">Đọc trực tiếp từ config.json của run đang chọn.</p></div>
+            <div id="config-values" class="config-values"></div>
+          </section>
+          <div class="warning-banner persistent-warning"><b>Lưu ý về cold-start:</b> với người dùng dev chưa xuất hiện trong train, các mô hình embedding ID như LightGCN, TCCM-MIND, NPA và LSTUR bị chặn rõ ràng; demo không tạo dự đoán giả cho các mô hình đó.</div>
+        </section>
+
+        <footer class="footer"><span class="brand-mark small-mark">M</span><span>MIND-small Research Demo</span><span class="footer-sep">·</span><span>Không phải kết quả A/B test hoặc CTR thực tế</span></footer>
+        <div id="toast" class="toast" role="status" hidden></div>
+        <div id="global-error" class="global-error" role="alert" hidden></div>
+      </main>
+    </div>
+
+    <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.7/dist/chart.umd.min.js"></script>
+    <script src="/static/app.js" defer></script>
+  </body>
+</html>
